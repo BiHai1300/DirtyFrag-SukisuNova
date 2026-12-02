@@ -12,6 +12,9 @@
   <a href="LICENSE">
     <img src="https://img.shields.io/badge/License-GPL--2.0--only-555" alt="GPL-2.0-only">
   </a>
+  <a href="https://github.com/deepseek-ai/deepseek-harness">
+    <img src="https://img.shields.io/badge/powered_by-dsh-4D6BFE?style=flat-square&logo=deepseek&logoColor=white" alt="powered by dsh">
+  </a>
 </p>
 <p>
   <a href="https://github.com/BiHai1300/DirtyFrag-SukisuNova/actions/workflows/build.yml"><strong>从 Actions 下载安装包</strong></a>
@@ -176,5 +179,3 @@ GPL-2.0-only 授权。
 三星下载模式（Odin）相关的 GPL-3 参考实现，可以阅读其行为、记录格式和 API 命名，但不能把
 其中任何代码复制、翻译或链接进本仓库。同样的规则也写在
 [docs/d2-download-mode-writer.md](docs/d2-download-mode-writer.md) 中。
-
-[![](https://img.shields.io/badge/powered_by-dsh-4D6BFE?style=flat-square&logo=deepseek&logoColor=white)](https://github.com/deepseek-ai/deepseek-harness)

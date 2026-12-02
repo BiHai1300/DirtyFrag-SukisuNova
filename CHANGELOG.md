@@ -1,5 +1,18 @@
 # Changelog
 
+## Unreleased
+
+### SukiSU Nova works without a literal `libksud.so`
+Since SukiSU Nova (formerly SukiSU Ultra, `com.sukisu.nova`), the manager APK randomizes the packaged
+daemon name on every release build, so the scan that kept only apps carrying `libksud.so` dropped it
+from the SU Manager picker. The daemon is still the multi-megabyte library in `lib/arm64-v8a` while
+the JNI bridges beside it are tens of KB, so `KsudLocator` now keeps the exact-name lookup first and
+falls back to the largest `*.so` (at least 1 MiB) in the manager's `nativeLibraryDir`. The picker,
+the pre-run check and the staging copy all call the same resolver, so a manager that appears in the
+list is a manager the run can use. That fallback is scoped to the SukiSU Nova/Ultra packages on
+purpose: applying "largest .so" to every installed app would fill the picker with browsers, games
+and messaging apps that happen to ship native code.
+
 ## 1.18
 
 Based on upstream DFRoot 4.6 - 4.7, plus one commit cherry-picked from upstream master (`7a6513a6`,

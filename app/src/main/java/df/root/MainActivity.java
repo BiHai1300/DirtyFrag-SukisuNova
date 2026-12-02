@@ -91,7 +91,7 @@ public class MainActivity extends Activity implements IReporter {
      *  /data/user_de/0/df.root/, so every pref the exploit depends on must live
      *  there, not in credential-protected storage. */
     private Context mDeCtx;
-    /** Package name of the SU manager whose libksud.so gets staged, or null. */
+    /** Package name of the SU manager whose ksud binary gets staged, or null. */
     private String suManagerPkg;
     private CharSequence suManagerLabel;
     /** A failed run locks the Run button until reboot (page-cache patch). */
@@ -430,7 +430,7 @@ public class MainActivity extends Activity implements IReporter {
             return getString(R.string.log_manager_removed,
                     line.substring(0, line.length() - removed.length()));
         }
-        String missingKsud = "libksud.so not found in ";
+        String missingKsud = "ksud not found in ";
         if (line.startsWith(missingKsud)) {
             return getString(R.string.log_ksud_not_found, line.substring(missingKsud.length()));
         }
@@ -571,9 +571,10 @@ public class MainActivity extends Activity implements IReporter {
         mExec.execute(this::refreshRecovery);
 
         // SU Manager card: upstream 3.2 deleted the bundled assets/ksud, so the
-        // exploit stages libksud.so out of the chosen manager's
-        // nativeLibraryDir and refuses to run without one. Only apps that
-        // actually ship that library are offered.
+        // exploit stages the chosen manager's ksud binary (libksud.so, or the
+        // randomized name SukiSU Nova uses) out of its nativeLibraryDir and
+        // refuses to run without one. Only apps that expose a usable binary are
+        // offered.
         loadSuManagerPref();
         binding.rowSuManager.setOnClickListener(v -> {
             v.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP);
@@ -1301,7 +1302,7 @@ public class MainActivity extends Activity implements IReporter {
 
     // ---- SU manager picker --------------------------------------------------
 
-    /** One candidate: an app that actually ships libksud.so. */
+    /** One candidate: an app DirtyFrag can stage a ksud binary from. */
     private static final class SuManagerEntry {
         final String packageName;
         final CharSequence label;
@@ -1312,7 +1313,7 @@ public class MainActivity extends Activity implements IReporter {
         }
     }
 
-    /** Every installed app carrying libksud.so in its native lib dir - exactly
+    /** Every installed app exposing a ksud binary in its native lib dir - exactly
      *  the set ExploitRunner.stageAssets() can use, so anything listed here is
      *  guaranteed to pass the runtime check too. */
     private List<SuManagerEntry> scanSuManagers() {
@@ -1320,8 +1321,7 @@ public class MainActivity extends Activity implements IReporter {
         PackageManager pm = getPackageManager();
         for (ApplicationInfo ai : pm.getInstalledApplications(0)) {
             if (ai.packageName.equals(getPackageName())) continue;
-            if (ai.nativeLibraryDir == null) continue;
-            if (!new File(ai.nativeLibraryDir, "libksud.so").exists()) continue;
+            if (!ExploitRunner.hasKsud(ai)) continue;
             out.add(new SuManagerEntry(ai.packageName, pm.getApplicationLabel(ai)));
         }
         out.sort((a, b) -> a.label.toString().compareToIgnoreCase(b.label.toString()));
@@ -1329,7 +1329,7 @@ public class MainActivity extends Activity implements IReporter {
     }
 
     /** Restores the saved selection, dropping it if that app is gone or no
-     *  longer ships libksud.so. */
+     *  longer exposes a ksud binary. */
     private void loadSuManagerPref() {
         SharedPreferences sp = mDeCtx.getSharedPreferences("dfroot", MODE_PRIVATE);
         String saved = sp.getString("su_manager", null);

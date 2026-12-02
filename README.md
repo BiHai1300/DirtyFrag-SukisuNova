@@ -24,7 +24,7 @@ Compatibility depends on the device's kernel and security patches. Root is **eph
 ## Install
 
 1. Install the DirtyFrag APK from [Releases](https://github.com/mitschud/DirtyFrag/releases/latest).
-2. Install an SU manager that **ships `libksud.so`**:
+2. Install an SU manager that exposes its `ksud` daemon:
    - Samsung - **required**:
      - [diabl0w's KernelSU](https://github.com/diabl0w/KernelSU/releases)
    - Other:
@@ -32,12 +32,16 @@ Compatibility depends on the device's kernel and security patches. Root is **eph
      - [KernelSU-Next](https://github.com/KernelSU-Next/KernelSU-Next/releases/latest)
      - [KowSU](https://github.com/KOWX712/KernelSU/releases/latest)
      - [BakaSU](https://github.com/Baka-SU/BakaSU/releases/latest) (formerly ReSukiSU)
+     - [SukiSU Nova](https://github.com/SukiSU-Nova/SukiSU-Nova/releases/latest) (formerly SukiSU
+       Ultra; its daemon filename is randomized on every build, so DirtyFrag locates it as the
+       largest `.so` in the manager's native lib directory)
 3. Open DirtyFrag, pick your manager in the **SU Manager** card, then press **Run exploit**.
 
 > [!WARNING]
 > Since 1.10 (upstream 3.2) DirtyFrag no longer bundles `ksud` - it is staged from the selected
-> manager's own `libksud.so`. A manager that does not ship that library cannot give you root. The
-> older advice to install a CI / Actions build of the manager no longer applies.
+> manager's own `ksud` binary (`libksud.so`, or the randomized name SukiSU Nova uses). A manager that
+> does not expose that binary cannot give you root. The older advice to install a CI / Actions build
+> of the manager no longer applies.
 
 > [!NOTE]
 > Pre-release builds of `master` are not published to Releases. Take the **`DFRoot`** artifact of the

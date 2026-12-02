@@ -559,8 +559,8 @@
          right-hand deadzone filled. The chevron is pinned 17dp from the right
          edge = (54-20)/2, which centres it in the circle AND puts it at the
          pill's end - one drawable, no icon animation. No KSU logo: the manager
-         can be KernelSU, KernelSU-Next, KowSU or anything else that ships
-         libksud.so, so a KernelSU-shaped glyph would be a lie. -->
+         can be KernelSU, KernelSU-Next, KowSU, SukiSU Nova or anything else
+         that exposes a ksud daemon, so a KernelSU-shaped glyph would be a lie. -->
     <FrameLayout
         android:id="@+id/btnKsu"
         android:layout_width="54dp"

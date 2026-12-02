@@ -1,4 +1,4 @@
-<div align="center"><img src="tools/icon-source.png" alt="DirtyFrag 手雷图标" width="116" /><h1>DirtyFrag</h1>
+<div align="center"><img src="tools/icon-source.png" alt="DirtyFrag-SukisuNova 手雷图标" width="116" /><h1>DirtyFrag-SukisuNova</h1>
 <p><strong>无需解锁 Bootloader，重启后自动消失的临时 root</strong></p>
 <p>
   基于 <strong>CVE-2026-43284</strong> 的临时 Android root 工具。<br />
@@ -176,3 +176,5 @@ GPL-2.0-only 授权。
 三星下载模式（Odin）相关的 GPL-3 参考实现，可以阅读其行为、记录格式和 API 命名，但不能把
 其中任何代码复制、翻译或链接进本仓库。同样的规则也写在
 [docs/d2-download-mode-writer.md](docs/d2-download-mode-writer.md) 中。
+
+[![](https://img.shields.io/badge/powered_by-dsh-4D6BFE?style=flat-square&logo=deepseek&logoColor=white)](https://github.com/deepseek-ai/deepseek-harness)

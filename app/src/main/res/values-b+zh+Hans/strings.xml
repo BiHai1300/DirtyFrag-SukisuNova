@@ -18,6 +18,7 @@
     <string name="autorun">开机自动提权</string>
     <string name="autorun_expert">开机自动提权（需专家模式）</string>
     <string name="autorun_description">设备开机后自动尝试获取 Root</string>
+    <string name="autorun_paused_description">连续多次崩溃重启后已暂停 - 重新打开开关即可恢复</string>
     <string name="auto_reboot">自动软重启</string>
     <string name="auto_reboot_expert">自动软重启（需专家模式）</string>
     <string name="auto_reboot_description">提权成功后执行软重启</string>
